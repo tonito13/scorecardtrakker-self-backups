@@ -1,0 +1,14 @@
+# Ignore node_modules and logs
+logs/
+
+# Ignore git files
+.git
+.gitignore
+
+# Ignore Docker files
+docker/
+
+# Ignore IDE files
+*.idea
+*.vscode
+

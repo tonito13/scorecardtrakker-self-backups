@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+  scorecardtrakker-frontend:
+    build:
+      context: .
+      dockerfile: .docker/Dockerfile.development
+    ports:
+      - "5001:5001"
+    env_file:
+      - .env.development
+    restart: unless-stopped
+    volumes:
+      # Mount source code for hot reloading
+      - .:/app
+      # Exclude node_modules to avoid conflicts
+      - /app/node_modules
+      # Ensure proper file watching
+      - ./.vite:/app/.vite
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+    networks:
+      - scorecardtrakker_network
+
+networks:
+  scorecardtrakker_network:
+    name: scorecardtrakker_network
+    driver: bridge

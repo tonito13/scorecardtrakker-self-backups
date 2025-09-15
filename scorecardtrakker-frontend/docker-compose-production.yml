@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  scorecardtrakker-frontend:
+    build:
+      context: .
+      dockerfile: .docker/Dockerfile.production
+    ports:
+      - "5001:80"  # Host 5001 → Container NGINX 80
+    restart: unless-stopped
+    networks:
+      - scorecardtrakker_network
+
+networks:
+  scorecardtrakker_network:
+    name: scorecardtrakker_network
+    driver: bridge

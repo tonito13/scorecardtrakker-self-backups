@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  postgres_scorecardtrakker:
+    container_name: scorecardtrakker_postgres_database
+    image: postgres:15-alpine
+    restart: always
+    environment:
+      - POSTGRES_DB=scorecardtrakker
+      - POSTGRES_USER=scorecardtrakker_user
+      - POSTGRES_PASSWORD=securepassword
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    networks:
+      - scorecardtrakker_network
+
+  pgadmin_scorecardtrakker:
+    image: dpage/pgadmin4
+    container_name: scorecardtrakker_pgadmin
+    restart: always
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@admin.com
+      - PGADMIN_DEFAULT_PASSWORD=admin123
+    ports:
+      - "8009:80"
+    depends_on:
+      - postgres_scorecardtrakker
+    networks:
+      - scorecardtrakker_network
+
+volumes:
+  postgres_data:
+
+networks:
+  scorecardtrakker_network:
+    name: scorecardtrakker_network
+    driver: bridge
